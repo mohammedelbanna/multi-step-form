@@ -2,7 +2,7 @@ import AddOns from "./component/AddOns"
 import SelectPlan from "./component/SelectPlan"
 import Sidebar from "./component/Sidebar"
 import Summary from "./component/Summary"
-import thanks from "./assets/images/icon-thank-you.svg"
+import thanks from "./component/images/icon-thank-you.svg"
 import { useState } from "react"
 import type { AddOnKey, PlanKey } from "./types"
 

@@ -2,6 +2,7 @@ interface SidebarProps {
   currentStep: number;
 }
 
+
 const steps = [
   { number: 1, label: "YOUR INFO" },
   { number: 2, label: "SELECT PLAN" },
@@ -14,10 +15,15 @@ function Sidebar({ currentStep }: SidebarProps) {
     <>
       {/* Desktop */}
       <div
-        className="hidden md:block relative rounded-xl p-8 w-64 min-h-full"
-        style={{ backgroundImage: "url('./src/assets/images/bg-sidebar-desktop.svg')", backgroundSize: "cover" }}
+        className="hidden md:block relative rounded-xl p-8 w-64 min-h-[568px] overflow-hidden bg-[#483EFF]"
       >
-        <div className="flex flex-col gap-8">
+        <img
+          src="/images/bg-sidebar-desktop.svg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="relative z-10 flex flex-col gap-8">
           {steps.map((step) => (
             <div key={step.number} className="flex items-center gap-4">
               <button className={`w-8 h-8 rounded-full border-2 flex items-center justify-center font-bold text-sm
@@ -35,13 +41,18 @@ function Sidebar({ currentStep }: SidebarProps) {
 
       {/* Mobile */}
       <div
-        className="md:hidden w-full flex justify-center gap-4 p-6"
-        style={{ backgroundImage: "url('./src/assets/images/bg-sidebar-mobile.svg')", backgroundSize: "cover" }}
+        className="md:hidden relative w-full h-[172px] flex justify-center gap-4 p-6 overflow-hidden bg-[#483EFF]"
       >
+        <img
+          src="/images/bg-sidebar-mobile.svg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         {steps.map((step) => (
           <button
             key={step.number}
-            className={`w-8 h-8 rounded-full border-2 flex items-center justify-center font-bold text-sm
+            className={`relative z-10 w-8 h-8 rounded-full border-2 flex items-center justify-center font-bold text-sm
               ${currentStep === step.number ? "bg-blue-300 border-blue-300 text-black" : "border-white text-white"}`}
           >
             {step.number}
